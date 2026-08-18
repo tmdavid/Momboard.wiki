@@ -1,21 +1,51 @@
 # Fixtures and Evals
 
-Eight hand-written, anonymized transcripts under `fixtures/` — realistic brand-protection-industry interviews with small talk, filler, planted signals, and deliberate interviewer mistakes. They power demos, tests, prompt iteration, and the T33 model evals.
+The repository contains eight synthetic, anonymized interview transcripts under `fixtures/`. They are safe starting points for demos, parser checks, prompt iteration, and manual comparison of model output without using customer data.
 
-## The two personas
+## The two interview threads
 
-**Marta — enforcement specialist (4 files).** Heavy platform user drowning *after* detection: the "hydra" seller network, an inherited 1,800-row alias sheet, test-buy dossiers, agency spend. Thread evolves Aug→Oct: the queue sit-in with Jonas, a September check-in (gray-market enforcement un-stopped after a distributor escalation; sheet migrated to Airtable), and a messy phone-debrief paste with no speaker labels — the fixture that must trigger LLM normalization.
+**Marta — enforcement specialist (four files).** A heavy platform user dealing with seller networks, alias tracking, test-buy dossiers, and agency spend. The thread spans several calls and includes both WebVTT and a messy paste intended to exercise normalization fallback.
 
-- `enforcement_heavy_user.vtt` · `enforcement_f1_queue_sitin.vtt` · `enforcement_f2_september_checkin.txt` · `enforcement_f3_phone_debrief_paste.txt`
+- `enforcement_heavy_user.vtt`
+- `enforcement_f1_queue_sitin.vtt`
+- `enforcement_f2_september_checkin.txt`
+- `enforcement_f3_phone_debrief_paste.txt`
 
-**Priya — head of brand protection, reporting-driven (4 files).** Quarterly twenty minutes in front of the CFO decide her budget; Diego rebuilds everything from CSVs (`join_hell_v7.xlsx`). Thread evolves Aug→Nov: the one-pager sit-in, the renewal memo (her handmade time-to-takedown metric becomes a standing KPI), and the renewal outcome call.
+**Priya — brand-protection leader (four files).** A reporting-focused buyer whose budget depends on executive updates assembled from CSV exports. The thread follows reporting workarounds, a memo, KPI adoption, and a renewal outcome.
 
-- `reporting_options.txt` · `reporting_f1_onepager_sitin.txt` · `reporting_f2_memo_debrief.txt` · `reporting_f3_renewal_outcome.vtt`
+- `reporting_options.txt`
+- `reporting_f1_onepager_sitin.txt`
+- `reporting_f2_memo_debrief.txt`
+- `reporting_f3_renewal_outcome.vtt`
 
-## What's deliberately planted
+## What the fixtures exercise
 
-Every file carries labeled-by-design material: ⚡ pains and ➡️ workarounds grounded in past behavior, 💰 with real numbers, 🤝 commitments that close (or slip) in later calls, 🎈 compliments that should be flagged as zero-signal, one interviewer pitch-slip for the critique to catch, statement drift across calls ("legal approves everything" → "we file directly now"), and a recurring belief ("nothing unlocks budget like an angry distributor") for the synthesizer to spot across conversations.
+The transcripts deliberately include:
 
-## Using them for evals (T33)
+- pains and workarounds grounded in past behavior;
+- budget and buying-process statements;
+- commitments and follow-ups that evolve across calls;
+- compliments and hypothetical feature requests that should not be mistaken for strong evidence;
+- interviewer pitching or leading-question mistakes for the critique;
+- recurring beliefs and changed statements for synthesis, hypotheses, and drift;
+- multiple transcript formats and imperfect speaker attribution.
 
-Hand-label expected highlights per file once (~30 min), then the harness scores any model against them: per-tag precision/recall, verbatim-quote validity, schema failure rate. That labeled set is the spec for "good tagging" — rerun it on every prompt or model change.
+## Use in the application
+
+Import one fixture for a first-run smoke test, then import several from the same thread to exercise Explore, contact timelines, drift, hypotheses, and pre-call briefs. Review suggestions before treating them as evidence; fixture content does not make every model output correct.
+
+## Automated validation
+
+The test suite uses deterministic fake LLM responses and JSON fixtures under `tests/fixtures/llm/`. Tests must never call a live LLM.
+
+```bash
+.venv/bin/python -m pytest -q
+.venv/bin/ruff check app tests alembic scripts
+.venv/bin/mypy app
+npm run openapi:check --prefix web
+npm test --prefix web -- --run
+npm run typecheck --prefix web
+npm run build --prefix web
+```
+
+There is currently no supported `python -m app.eval --live` command. T33 remains a planned model-evaluation harness; do not rely on the command shown in older wiki revisions. Until that harness exists, compare alternative live models manually on synthetic fixtures and keep those runs separate from the deterministic test suite.

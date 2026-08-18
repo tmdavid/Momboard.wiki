@@ -1,10 +1,11 @@
 **MomBoard Wiki**
 
 - [[Home]]
-- [[Getting-Started]]
+- [[Getting Started]]
 - [[Architecture]]
-- [[Mom-Test-Taxonomy]]
+- [[Mom Test Taxonomy]]
+- [[Local LLM Setup]]
+- [[Deployment and Privacy]]
+- [[Fixtures and Evals]]
+- [[Task Plan]]
 - [[Roadmap]]
-- [[Task-Plan]]
-- [[Local-LLM-Setup]]
-- [[Fixtures-and-Evals]]

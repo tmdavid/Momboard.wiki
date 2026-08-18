@@ -1,29 +1,39 @@
 # Task Plan
 
-Development is organized as TDD (red/green) tasks in [`tasks/`](https://github.com/tmdavid/Momboard/tree/main/tasks) — each task ships its failing tests first. Conventions live in `tasks/README.md`.
+Development is organized as red/green TDD tasks under [`tasks/`](https://github.com/tmdavid/Momboard/tree/main/tasks). Task files record design intent and acceptance criteria; the current code, migrations, tests, and user documentation determine what is actually shipped.
 
-## Done — T01–T23
+## Implemented
 
-| Milestone | Tasks | What shipped |
+| Area | Tasks | Shipped behavior |
 |---|---|---|
-| M0 Scaffold | T01–T02 | app factory, async DB, Alembic, dual-dialect CI |
-| M1 Schema & auth | T03–T04 | full schema, taxonomy seed, session auth, user CLI |
-| M2 Ingest & jobs | T05–T08 | conversations CRUD, VTT/`Name:` normalizer, worker loop, SSE progress |
-| M3–M4 LLM agents | T09–T13 | client wrapper + prompt registry, tagger + quote validator, chunking, analyst, review/reprocess |
-| M5 Frontend | T14–T18 | SPA, Library, Conversation review (j/k/a/x), notes panel |
-| M6 Explore | T19–T22 | cross-conversation highlights, quote wall, synthesizer, Insights |
-| M7 Deploy | T23 | Docker, Fly.io, rotating backups |
+| Core foundation | T01–T04 | app factory, async database, Alembic, dual-dialect CI, schema, taxonomy, session auth, user CLI |
+| Ingestion and jobs | T05–T08 | conversation CRUD, deterministic normalization, database worker, retries, SSE progress |
+| LLM and review | T09–T13 | structured clients/prompts, tagger, quote validation, chunking, analyst, review/reprocess |
+| Web application | T14–T18 | generated API types, Library, conversation review, notes, keyboard workflows |
+| Explore and operations | T19–T23 | evidence filters, synthesis, Insights, Docker/Fly deployment, rotating backups |
+| External ingestion/interfaces | T24–T25, T34–T36 | Drive/Meet polling, seven-tool MCP server, staging inbox, Whisper audio upload, Vexa bot integration |
+| Advisor workflows | T27–T32 | hypotheses, contact memory and drift, weekly digest, Ollama local backend |
+| v0.2 product features | T38–T44 | pre-call briefs, simulator, evidence-backed decisions, staleness, corpus chat, segment lenses, quote cards |
 
-## Next
+The completed v0.2 work also includes the integrated navigation, accessibility, failure-state, citation-validation, and security hardening needed to connect those task-sized features into one application.
 
-| Task | What | Status |
+## Planned or not implemented
+
+| Task | State | Notes |
 |---|---|---|
-| T24 | Google Meet auto-ingest via Drive API | not started |
-| T25 | MCP server (search/get/synthesize tools for any MCP client) | not started |
-| T26 | Prototype-idea generator from syntheses | designed |
-| T27–T28 | **Hypothesis tracking** — falsifiable beliefs accumulating evidence | designed |
-| T29–T30 | Contact-level memory + drift detection | designed |
-| T31 | Weekly Slack digest | designed |
-| T32–T33 | Local LLM backend + model eval harness | designed |
+| T26 prototype-idea generator | Planned | No current API or UI implementation. |
+| T33 live model evaluation harness | Planned | Synthetic fixtures exist, but there is no supported `app.eval` CLI. |
+| T37 Zoom integration | Reserved/not implemented | Vexa and Drive ingestion are available instead. |
 
-"Designed" = full red/green task spec exists in `tasks/M10-extensions.md` (and M6–M9 file), ready to implement. Suggested order: T27→T28, T29→T30, T31, T26; T32/T33 when privacy or cost demands.
+Future ideas such as broader collaboration or a managed hosted service are roadmap candidates, not committed deliverables.
+
+## Contribution rules
+
+- Start with a failing test and keep live LLM calls out of tests.
+- Add schema changes through a new Alembic migration; never edit a merged migration.
+- Keep SQLAlchemy models portable between SQLite and PostgreSQL.
+- Validate model output and evidence identifiers in code.
+- Regenerate/check frontend OpenAPI types after API schema changes.
+- Preserve `.env`, databases, volumes, and backups during development and deployment.
+
+See [`AGENTS.md`](https://github.com/tmdavid/Momboard/blob/main/AGENTS.md) and [`tasks/README.md`](https://github.com/tmdavid/Momboard/blob/main/tasks/README.md) for repository conventions.
